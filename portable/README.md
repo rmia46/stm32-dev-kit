@@ -23,20 +23,30 @@ STM32_Portable/
 └── README.md
 ```
 
-## Where to Download Portable Tools (No Installers)
+## Automated Tool Download (One Command)
 
-1. **Arm GNU Toolchain** (`arm-none-eabi-gcc`, `objcopy`):
-   - https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
-   - Linux: `arm-gnu-toolchain-*-x86_64-arm-none-eabi.tar.xz`
-   - Windows: `arm-gnu-toolchain-*-mingw-w64-x86_64-arm-none-eabi.zip`
-2. **CMake**:
-   - https://cmake.org/download/ (`.tar.gz` for Linux, `.zip` for Windows)
-3. **Ninja**:
-   - https://github.com/ninja-build/ninja/releases (`ninja-linux.zip`, `ninja-win.zip`)
-4. **OpenOCD**:
-   - https://github.com/xpack-dev-tools/openocd-xpack/releases (`linux-x64.tar.gz`, `win32-x64.zip`)
+Instead of manually downloading archives (and without bloating Git history with ~1.5 GB of compiler binaries), run the setup script once to populate `tools/`:
 
-> **Tip:** Both scripts automatically fall back to system-installed tools if `tools/<os>/` is empty—so `./build_and_flash.sh ../OLED` works immediately on your Linux PC right now!
+### Linux (downloads `linux`, `win`, or `all`)
+```bash
+./setup_tools.sh linux   # or: ./setup_tools.sh all
+```
+
+### Windows (PowerShell)
+```powershell
+powershell -ExecutionPolicy Bypass -File setup_tools.ps1
+```
+
+> **Tip:** Both `build_and_flash` scripts automatically fall back to system-installed tools if `tools/<os>/` is empty—so `./build_and_flash.sh ../OLED` works immediately on your Linux PC right now!
+
+## Creating a Pre-Bundled GitHub Release
+Because GitHub rejects individual files >100 MB in Git commits, pre-bundled toolchains belong in **GitHub Releases** (which allow up to 2 GB per asset):
+```bash
+./setup_tools.sh all
+tar -czf stm32-portable-linux.tar.gz build_and_flash.sh README.md projects tools/linux
+zip -r stm32-portable-win.zip build_and_flash.bat README.md projects tools/win
+gh release create v1.0.0 stm32-portable-linux.tar.gz stm32-portable-win.zip --title "STM32 Portable Kit v1.0.0"
+```
 
 ## Usage
 
