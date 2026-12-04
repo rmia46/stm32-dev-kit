@@ -1,0 +1,14 @@
+# Ignore extracted portable toolchains and user projects
+portable/tools/linux/*/*
+!portable/tools/linux/*/.gitkeep
+portable/tools/win/*/*
+!portable/tools/win/*/.gitkeep
+portable/projects/*
+!portable/projects/.gitkeep
+
+# Build artifacts
+build/
+*.elf
+*.hex
+*.bin
+*.map
